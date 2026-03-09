@@ -1,0 +1,21 @@
+<button class="btn btn-primary" (click)="authService.loginWithRedirect()">
+  Log In
+</button>
+
+<div *ngIf="authService.isAuthenticated$ | async">
+  <p>Welcome back!</p>
+  <button class="btn btn-danger" (click)="authService.logout()">Log Out</button>
+</div>
+<hr>
+<h4>Current user</h4>
+<ul *ngIf = "authService.user$ | async as user">
+<li>Name: {{ user.name }}</li>
+<li>Email: {{ user.email }}</li>
+</ul>
+<div class="container">
+  <h1>Biz Directory</h1>
+  <p>Welcome to the business directory application.</p>
+  <a routerLink="/businesses" class="btn-primary">View All Businesses</a>
+</div>
+
+<router-outlet></router-outlet>

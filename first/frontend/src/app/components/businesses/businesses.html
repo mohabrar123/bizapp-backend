@@ -1,0 +1,96 @@
+<div class="text-center pt-4">
+  <img [src]="logoPath" height="60" alt="Ulster Logo" class="img-fluid">
+</div>
+<div class="container-fluid bg-light min-vh-100 py-5">
+  <div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+      <div>
+        <h1 class="fw-bold text-dark mb-1">Business Analytics Dashboard</h1>
+        <p class="text-muted">Ulster Consultancy Project • Data Overview</p>
+      </div>
+      <span class="badge bg-primary px-3 py-2 rounded-pill">
+        Total Entities: {{ business_list.length }}
+      </span>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-xl-6 col-md-12" *ngFor="let business of business_list">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+          <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-start">
+            <div>
+              <h5 class="fw-bold mb-0">{{ business.name }}</h5>
+              <small class="text-muted"><i class="bi bi-geo-alt"></i> {{ business.town }}</small>
+            </div>
+            <span class="badge" [ngClass]="business.rating >= 4 ? 'bg-success' : 'bg-warning text-dark'">
+              {{ business.rating }} ★
+            </span>
+          </div>
+
+          <div class="card-body px-4">
+            <div class="bg-light rounded-3 p-3 mb-3">
+              <p class="small fw-bold text-uppercase text-muted mb-2">Annual Gross Profit</p>
+              <div class="d-flex justify-content-between mb-1" *ngFor="let p of business.profit">
+                <span class="small text-secondary">{{ p.year }}</span>
+                <span class="small fw-bold" [ngClass]="p.gross < 0 ? 'text-danger' : 'text-success'">
+                  {{ p.gross | currency:'GBP':'symbol':'1.0-0' }}
+                </span>
+              </div>
+            </div>
+
+            <hr>
+            <div class="mt-4">
+  <h6 class="fw-bold text-secondary">Customer Feedback</h6>
+
+  <div *ngIf="!business.reviews || business.reviews.length === 0" class="small text-muted italic">
+    No reviews yet. Be the first to leave one!
+  </div>
+
+  <div *ngFor="let review of business.reviews" class="bg-white border rounded-3 p-2 mb-2 shadow-sm">
+    <div class="d-flex justify-content-between">
+      <span class="small fw-bold text-primary">{{ review.username }}</span>
+      <span class="badge bg-light text-dark">{{ review.stars }} ★</span>
+    </div>
+    <p class="small mb-0 text-dark">{{ review.comment }}</p>
+  </div>
+</div>
+<hr>
+            <div *ngIf="webService.authService.isAuthenticated$ | async; else loginMsg">
+              <h6 class="fw-bold text-primary mb-3">Leave a Review for {{ business.name }}</h6>
+
+              <form [formGroup]="reviewForm" (ngSubmit)="onSubmit(business._id)">
+                <div class="mb-2">
+                  <input type="text" class="form-control form-control-sm" placeholder="Your Name" formControlName="username">
+                </div>
+                <div class="mb-2">
+                  <textarea class="form-control form-control-sm" rows="2" placeholder="Write your comment..." formControlName="comment"></textarea>
+                </div>
+                <div class="d-flex gap-2">
+                  <select class="form-select form-select-sm w-50" formControlName="stars">
+                    <option value="1">1 Star</option>
+                    <option value="2">2 Stars</option>
+                    <option value="3">3 Stars</option>
+                    <option value="4">4 Stars</option>
+                    <option value="5">5 Stars</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm w-50" [disabled]="!reviewForm.valid">
+                    Post Review
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <ng-template #loginMsg>
+              <div class="alert alert-info py-2 small mb-0">
+                Please <a href="javascript:void(0)" (click)="webService.authService.loginWithRedirect()" class="fw-bold">Login</a> to leave a review.
+              </div>
+            </ng-template>
+            </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="business_list.length === 0" class="text-center py-5">
+      <div class="spinner-border text-primary">

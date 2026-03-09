@@ -1,0 +1,21 @@
+
+<div class="container">
+<div class="row">
+<div class="col-sm-12">
+@for(business of business_list; track business.name){
+
+<div class="card text-white bg-primary mb-3"
+style = "width: 50rem; margin: auto">
+<div class="card-header">
+{{ business.name }}
+</div>
+<div class="card-body">
+This business is based in
+{{ business.city }}
+</div>
+<div class="card-footer">
+{{ business.review_count }}
+reviews available
+</div>
+</div>}
+</div></div></div>

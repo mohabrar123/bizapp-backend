@@ -1,0 +1,57 @@
+.bg-blue-soft {
+    background-color: #e7f0ff;
+}
+
+.card {
+    transition: transform 0.2s ease, shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,0.1) !important;
+}
+
+h1 {
+    letter-spacing: -1px;
+}
+
+.badge {
+    font-weight: 500;
+}
+.card {
+  border-radius: 15px;
+  border: none;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.btn-success {
+  background-color: #0d6efd; /* Match the primary theme */
+  border: none;
+}
+
+.alert-info {
+  border-radius: 10px;
+  border: none;
+  background-color: #e7f1ff;
+  color: #0c4128;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Accordion custom styling [cite: 133, 152] */
+.accordion-button:not(.collapsed) {
+  background-color: #f8f9fa;
+  color: #0d6efd;
+  box-shadow: none;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f1f8ff; /* Sublte highlight for data rows */
+}

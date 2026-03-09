@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand-sm bg-primary navbar-dark fixed-top shadow-sm">
+  <div class="container-fluid">
+    <span class="navbar-brand fw-bold">Biz Directory</span>
+
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/businesses" routerLinkActive="active">Businesses</a>
+      </li>
+    </ul>
+
+    <div class="ms-auto d-flex align-items-center">
+      <ng-container *ngIf="authService.isAuthenticated$ | async; else loggedOut">
+        <span class="text-white me-3 d-none d-md-inline" *ngIf="authService.user$ | async as user">
+          Welcome, {{ user.name }}
+        </span>
+        <button class="btn btn-outline-light btn-sm" (click)="logout()">Logout</button>
+      </ng-container>
+
+      <ng-template #loggedOut>
+        <button class="btn btn-outline-light btn-sm" (click)="login()">Login</button>
+      </ng-template>
+    </div>
+  </div>
+</nav>
